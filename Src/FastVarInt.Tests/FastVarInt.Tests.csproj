@@ -1,0 +1,12 @@
+<Project Sdk="Genbox.Sdk.Test">
+
+  <ItemGroup>
+    <EmbeddedResource Include="Vectors/*.txt" LogicalName="%(Filename)%(Extension)" />
+  </ItemGroup>
+
+  <!-- Tests another build of the library: dotnet test -p:LibraryFramework=netstandard2.0 -->
+  <ItemGroup Condition="'$(LibraryFramework)' != ''">
+    <ProjectReference Include="../FastVarInt/FastVarInt.csproj" SetTargetFramework="TargetFramework=$(LibraryFramework)" />
+  </ItemGroup>
+
+</Project>

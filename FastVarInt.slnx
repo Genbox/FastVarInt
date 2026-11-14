@@ -1,0 +1,27 @@
+<Solution>
+  <Folder Name="/Repository/">
+    <File Path="README.md" />
+    <File Path="LICENSE.txt" />
+    <File Path="THIRD-PARTY-NOTICES.txt" />
+  </Folder>
+  <Folder Name="/GitHub/">
+    <File Path=".github/workflows/ci.yml" />
+    <File Path=".github/workflows/nuget-publish.yml" />
+  </Folder>
+  <Folder Name="/Configuration/">
+    <File Path=".editorconfig" />
+    <File Path=".gitattributes" />
+    <File Path=".gitignore" />
+    <File Path="Build.cs" />
+    <File Path="FastVarInt.sln.DotSettings" />
+    <File Path="global.json" />
+    <File Path="Src/.editorconfig" />
+  </Folder>
+  <Folder Name="/Docs/">
+    <File Path="Docs/Development.md" />
+  </Folder>
+  <Project Path="Src/FastVarInt/FastVarInt.csproj" />
+  <Project Path="Src/FastVarInt.Benchmarks/FastVarInt.Benchmarks.csproj" />
+  <Project Path="Src/FastVarInt.Examples/FastVarInt.Examples.csproj" />
+  <Project Path="Src/FastVarInt.Tests/FastVarInt.Tests.csproj" />
+</Solution>

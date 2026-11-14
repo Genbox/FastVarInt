@@ -1,0 +1,37 @@
+# Build results
+[Bb]in/
+[Oo]bj/
+[Ll]og/
+*.binlog
+TestResults/
+/artifacts/
+/Publish/
+
+# NuGet Packages
+*.nupkg
+*.snupkg
+
+# Others
+*.pfx
+*.p12
+*.publishsettings
+*.user
+
+# SQL Server files
+*.mdf
+*.ldf
+*.ndf
+
+# Visual Studio cache folder
+.vs/
+
+# Rider cache folder
+.idea/
+*.DotSettings.user
+
+# Benchmark.Net artifact folder
+*BenchmarkDotNet.Artifacts/
+
+# Verify
+*.received.*
+*.received/

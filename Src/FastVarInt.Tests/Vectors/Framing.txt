@@ -1,0 +1,194 @@
+# Block vectors derived by hand. FastPFor f6afa889 writes the same bytes for every E line.
+# A stream is a 32-bit count of the values in full blocks, the blocks, then the remaining values. Its length is a multiple of four bytes.
+# The remaining values are like LEB128, but the high bit marks the last byte of a value. Zero bytes fill the last word.
+#
+# "codec" is the class name of the encoding.
+# E codec count values hex        encodes to hex and decodes back
+# D codec count values hex bytes  decodes only
+# X codec hex                     rejected ("-" is empty input)
+# N codec hex                     rejected, and the value count too
+# values lists the non-zero positions as index=value ("-" when all are zero); (00*16) repeats a byte.
+
+E Bp32BlockEncoding 0 - 00000000
+E Bp32BlockEncoding 1 0=300 000000002C820000
+E Bp32BlockEncoding 2 0=127,1=128 00000000FF008100
+E Bp32BlockEncoding 3 0=1,2=4294967295 0000000081807F7F7F7F8F00
+# Four width bytes with the last pack first, then the packs. Value 0 is the lowest bit of the first byte, value 31 the highest bit of the fourth.
+E Bp32BlockEncoding 128 - 8000000000000000
+E Bp32BlockEncoding 128 0=1,31=1 800000000000000101000080
+E Bp32BlockEncoding 128 32=3,127=1 8000000001000200030000000000000000000080
+E Bp32BlockEncoding 129 128=5 800000000000000085000000
+# Remaining values may be over-long.
+D Bp32BlockEncoding 1 - 0000000000800000 8
+# A pack may use a wider width than it needs.
+D Bp32BlockEncoding 128 - 8000000000000020(00*128) 136
+# A count that is not whole blocks, or is above Int32.MaxValue
+X Bp32BlockEncoding 0100000081000000
+X Bp32BlockEncoding 8000000000000021(00*132)
+X Bp32BlockEncoding 80000000FF000000(00*1020)
+# Remaining values: above 32 bits, six bytes long, unfinished, and a whole word of filling
+X Bp32BlockEncoding 000000007F7F7F7F90000000
+X Bp32BlockEncoding 000000000000000000800000
+X Bp32BlockEncoding 000000008100007F
+X Bp32BlockEncoding 0000000000000000
+# A width above 32, where the bytes would also be valid remaining values
+X Bp32BlockEncoding 80000000(A1*4)
+
+E Bp128BlockEncoding 0 - 00000000
+E Bp128BlockEncoding 1 0=300 000000002C820000
+# Sixteen width bytes per sixteen blocks, reversed within each word. Then 32-bit words from four lanes in turn, where value i is in lane i % 4.
+E Bp128BlockEncoding 128 - 80000000(00*16)
+E Bp128BlockEncoding 128 0=1,1=1,4=1,127=1 8000000000000001(00*12)03000000010000000000000000000080
+E Bp128BlockEncoding 129 128=5 80000000(00*16)85000000
+E Bp128BlockEncoding 2176 1920=1,2048=1 80080000(00*12)0100000001000000(00*12)00000001(00*12)01000000(00*12)
+E Bp128BlockEncoding 65664 65535=1,65536=1 80000100(00*508)01000000(00*15)8000000001(00*12)01000000(00*12)
+# A block may use a wider width than it needs.
+D Bp128BlockEncoding 128 - 8000000000000020(00*12)(00*512) 532
+X Bp128BlockEncoding 0100000081000000
+X Bp128BlockEncoding 80000000(00*12)
+X Bp128BlockEncoding 8000000000000001(00*12)(00*12)
+X Bp128BlockEncoding 8000000000000021(00*12)(00*528)
+X Bp128BlockEncoding 80000000000000FF(00*12)(00*4080)
+# A width above 32, where the bytes would also be valid remaining values
+X Bp128BlockEncoding 80000000(A1*16)
+
+E FastPForBlockEncoding 0 - 00000000
+E FastPForBlockEncoding 1 0=300 000000002C820000
+# Pages of up to 512 blocks: the word offset of the metadata, the packed low bits, the metadata length in bytes, the metadata, a bitmap, then the exceptions.
+# The metadata of a block is its width and exception count, then for exceptions the widest width and their positions.
+E FastPForBlockEncoding 128 - 8000000001000000020000000000000000000000
+E FastPForBlockEncoding 128 5=1 8000000001000000040000000001010500000000
+E FastPForBlockEncoding 128 0=1,127=4294967295 800000000100000005000000000220007F000000000000800200000001000000FFFFFFFF
+# One bit for all values costs as much as fifteen exceptions. The widest width wins a tie.
+E FastPForBlockEncoding 128 0=1,1=1,2=1,3=1,4=1,5=1,6=1,7=1,8=1,9=1,10=1,11=1,12=1,13=1,14=1 8000000005000000FF7F0000(00*12)020000000100000000000000
+E FastPForBlockEncoding 129 128=5 800000000100000002000000000000000000000085000000
+# Two pages
+E FastPForBlockEncoding 65664 65535=1,65536=1 800001000100000002040000(00*1023)01017F00000000000001000000040000000001010000000000
+# The highest exception count
+D FastPForBlockEncoding 128 0=1,1=1,2=1,3=1,4=1,5=1,6=1,7=1,8=1,9=1,10=1,11=1,12=1,13=1,14=1,15=1,16=1,17=1,18=1,19=1,20=1,21=1,22=1,23=1,24=1,25=1,26=1,27=1,28=1,29=1,30=1,31=1,32=1,33=1,34=1,35=1,36=1,37=1,38=1,39=1,40=1,41=1,42=1,43=1,44=1,45=1,46=1,47=1,48=1,49=1,50=1,51=1,52=1,53=1,54=1,55=1,56=1,57=1,58=1,59=1,60=1,61=1,62=1,63=1,64=1,65=1,66=1,67=1,68=1,69=1,70=1,71=1,72=1,73=1,74=1,75=1,76=1,77=1,78=1,79=1,80=1,81=1,82=1,83=1,84=1,85=1,86=1,87=1,88=1,89=1,90=1,91=1,92=1,93=1,94=1,95=1,96=1,97=1,98=1,99=1,100=1,101=1,102=1,103=1,104=1,105=1,106=1,107=1,108=1,109=1,110=1,111=1,112=1,113=1,114=1,115=1,116=1,117=1,118=1,119=1,120=1,121=1,122=1,123=1,124=1,125=1,126=1,127=1 800000000100000083000000008001000102030405060708090A0B0C0D0E0F101112131415161718191A1B1C1D1E1F202122232425262728292A2B2C2D2E2F303132333435363738393A3B3C3D3E3F404142434445464748494A4B4C4D4E4F505152535455565758595A5B5C5D5E5F606162636465666768696A6B6C6D6E6F707172737475767778797A7B7C7D7E7F0000000000 148
+D FastPForBlockEncoding 128 - 8000000081000000(00*512)020000002000000000000000 532
+X FastPForBlockEncoding 0100000081000000
+# Metadata offset at the header, and past the end
+X FastPForBlockEncoding 8000000000000000020000000000000000000000
+X FastPForBlockEncoding 80000000FFFFFFFF020000000000000000000000
+# Metadata length past the end
+X FastPForBlockEncoding 8000000001000000FFFFFFFF0000000000000000
+# Width above 32, more than 128 exceptions, position above 127, repeated position
+X FastPForBlockEncoding 8000000085000000(00*528)020000002100000000000000
+X FastPForBlockEncoding 80000000010000008400000000810100(00*128)00000000
+X FastPForBlockEncoding 8000000001000000040000000001018000000000
+X FastPForBlockEncoding 800000000100000005000000000201050500000000000000
+# Widest width that is not wider, and above 32
+X FastPForBlockEncoding 8000000001000000040000000001000500000000
+X FastPForBlockEncoding 8000000001000000040000000001210500000000
+# Exceptions that are missing, zero, unused, and past the end
+X FastPForBlockEncoding 8000000001000000040000000001030500000000
+X FastPForBlockEncoding 80000000010000000400000000010205020000000100000000000000
+X FastPForBlockEncoding 80000000010000000200000000000000020000000100000001000000
+X FastPForBlockEncoding 8000000001000000040000000001020502000000FFFFFFFF01000000
+# Metadata that ends before the block, or before its positions, and missing packed bits
+X FastPForBlockEncoding 80000000010000000000000000000000
+X FastPForBlockEncoding 8000000001000000010000000000000000000000
+X FastPForBlockEncoding 8000000001000000040000000002010500000000
+X FastPForBlockEncoding 8000000001000000020000000100000000000000
+# Metadata and packed bits that no block uses
+X FastPForBlockEncoding 8000000001000000040000000000000000000000
+X FastPForBlockEncoding 800000000200000000000000020000000000000000000000
+
+# The codecs below store a value count and mark their own end.
+
+# Stream VByte: a 32-bit value count, a key byte per four values, the values, and zeros up to a multiple of four bytes.
+# A key has the byte length minus one of each value, two bits each, lowest first.
+E StreamVByteBlockEncoding 0 - 00000000
+E StreamVByteBlockEncoding 1 0=300 01000000012C0100
+E StreamVByteBlockEncoding 5 0=1,1=256,2=65536,3=16777216 05000000E4000100010000010000000100000000
+E StreamVByteBlockEncoding 4 0=255,1=65535,2=16777215,3=4294967295 04000000E4FFFFFFFFFFFFFFFFFFFF00
+# A longer form than needed, and key bits after the last value
+D StreamVByteBlockEncoding 1 0=5 010000000305000000000000 12
+D StreamVByteBlockEncoding 1 0=5 01000000FC050000 8
+# Without the padding, and without the last value
+X StreamVByteBlockEncoding 01000000012C01
+X StreamVByteBlockEncoding 0500000000000000
+
+# Simple8b: a 32-bit value count, then 64-bit words. The top four bits select 240 or 120 zeros, or 60x1, 30x2, 20x3, 15x4, 12x5, 10x6, 8x7, 7x8, 6x10, 5x12, 4x15, 3x20, 2x30 or 1x60 bits.
+# The first value is in the highest bits.
+E Simple8bBlockEncoding 0 - 00000000
+E Simple8bBlockEncoding 1 0=300 01000000000000000000B0A4
+E Simple8bBlockEncoding 1 0=4294967295 01000000FFFFFFFF000000F0
+E Simple8bBlockEncoding 240 - F0000000(00*8)
+E Simple8bBlockEncoding 241 240=1 F1000000(00*8)0000000000000028
+E Simple8bBlockEncoding 121 120=1 7900000000000000000000100000000000000028
+# A wider form than needed
+D Simple8bBlockEncoding 1 0=5 0100000005000000000000F0 12
+X Simple8bBlockEncoding 00000080(00*8)
+X Simple8bBlockEncoding F1000000(00*8)
+# A value above 32 bits, and a missing second word
+X Simple8bBlockEncoding 0100000000000000010000F0
+X Simple8bBlockEncoding 0200000005000000000000F0
+
+# Parquet: block size, miniblocks per block, value count and first value, then blocks with the smallest difference, a width per miniblock, and the miniblocks.
+# Numbers are LEB128, and values and differences are ZigZag encoded first. The second and third line are the examples from the specification, with a valid block size.
+E ParquetDeltaBlockEncoding 0 - 8001040000
+E ParquetDeltaBlockEncoding 5 0=1,1=2,2=3,3=4,4=5 80010405020200000000
+E ParquetDeltaBlockEncoding 8 0=7,1=5,2=3,3=1,4=2,5=3,6=4,7=5 800104080E0302000000C03F000000000000
+E ParquetDeltaBlockEncoding 1 0=4294967295 8001040101
+# INT32 subtraction wraps to +1 and -1 across the signed boundary.
+E ParquetDeltaBlockEncoding 2 0=2147483647,1=2147483648 80010402FEFFFFFF0F0200000000
+E ParquetDeltaBlockEncoding 2 0=2147483648,1=2147483647 80010402FFFFFFFF0F0100000000
+# INT32.MinValue and INT32.MaxValue deltas need all 32 bits after subtracting the minimum.
+E ParquetDeltaBlockEncoding 3 1=2147483648,2=4294967295 8001040300FFFFFFFF0F2000000000000000FFFFFFFF(00*120)
+# Other sizes: eight miniblocks with any width after the last value, and miniblocks of 64 values
+D ParquetDeltaBlockEncoding 2 0=1,1=2 80020802020200FFFFFFFFFFFFFF 14
+D ParquetDeltaBlockEncoding 2 0=1,1=3 80010202020201000100000000000000 16
+D ParquetDeltaBlockEncoding 35 34=1 80010223000001000000000002000000 16
+# Bits after the last value can be anything
+D ParquetDeltaBlockEncoding 2 0=1,1=2 80010402020201000000FEFFFFFF 14
+# Written by DuckDB 1.2.0, which calculates differences in 64 bits: eight miniblocks of 256 values, and a minimum difference of -4294967295
+D ParquetDeltaBlockEncoding 2 0=2147483647,1=2147483648 80100802FEFFFFFF0FFDFFFFFF1F0000000000000000 22
+# Block size zero, not a multiple of 128, and miniblocks that are none, uneven, or not a multiple of 32 values
+X ParquetDeltaBlockEncoding 00010102
+X ParquetDeltaBlockEncoding 40010102
+X ParquetDeltaBlockEncoding 8001000102
+X ParquetDeltaBlockEncoding 8001030102
+X ParquetDeltaBlockEncoding 8001080102
+# Oversized block size, miniblock count, value counts and first value
+X ParquetDeltaBlockEncoding 8081808010040100
+X ParquetDeltaBlockEncoding 800184808080100100
+X ParquetDeltaBlockEncoding 800104818080801000
+X ParquetDeltaBlockEncoding 800104018080808010
+# Width above 32, missing widths, and missing data
+X ParquetDeltaBlockEncoding 80010402020221000000(00*132)
+X ParquetDeltaBlockEncoding 8001040202020000
+X ParquetDeltaBlockEncoding 80010402020201000000000000
+
+# Value counts: empty, cut off, not whole words, not whole blocks, above Int32.MaxValue, and without the promised data
+N Bp32BlockEncoding -
+N Bp32BlockEncoding 000000
+N Bp32BlockEncoding 0000000081
+N Bp32BlockEncoding 01000000
+N Bp32BlockEncoding 00000080
+N Bp32BlockEncoding 80000000
+N Bp128BlockEncoding -
+N Bp128BlockEncoding 000000
+N Bp128BlockEncoding 0000000081
+N Bp128BlockEncoding 01000000
+N Bp128BlockEncoding 00000080
+N Bp128BlockEncoding 80000000
+N FastPForBlockEncoding -
+N FastPForBlockEncoding 000000
+N FastPForBlockEncoding 0000000081
+N FastPForBlockEncoding 01000000
+N FastPForBlockEncoding 00000080
+N FastPForBlockEncoding 80000000
+N StreamVByteBlockEncoding -
+N StreamVByteBlockEncoding 000000
+N StreamVByteBlockEncoding 00000080
+N StreamVByteBlockEncoding 01000000
+N Simple8bBlockEncoding -
+N Simple8bBlockEncoding 000000
+N Simple8bBlockEncoding 00000080
+N Simple8bBlockEncoding 01000000
+N ParquetDeltaBlockEncoding -
+N ParquetDeltaBlockEncoding 80010402
+N ParquetDeltaBlockEncoding 0001010200
+N ParquetDeltaBlockEncoding 800104808080800800

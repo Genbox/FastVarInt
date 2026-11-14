@@ -1,0 +1,192 @@
+# Integer vectors transcribed by hand from specifications and upstream test suites.
+# Every line but the last section was checked against the upstream implementation or a model of the specification.
+#
+# "codec" is the class name of the encoding.
+# E codec value hex        encodes to hex and decodes back
+# D codec hex value bytes  decodes only: over-long or otherwise not what the encoder writes
+# X codec hex              rejected ("-" is empty input)
+# Z signed unsigned        ZigZag mapping
+# F32/F64 bits hex         IEEE 754 bits through the vu128 floating-point overloads
+
+# DWARF 5 section 7.6, table 7.7
+E Leb128Encoding 2 02
+E Leb128Encoding 127 7F
+E Leb128Encoding 128 8001
+E Leb128Encoding 129 8101
+E Leb128Encoding 12857 B964
+# Protocol Buffers encoding guide, "Base 128 Varints"
+E Leb128Encoding 1 01
+E Leb128Encoding 150 9601
+# WebAssembly core specification, binary integers: trailing zeros are allowed within ceil(N/7) bytes
+D Leb128Encoding 8300 3 2
+
+# https://en.wikipedia.org/wiki/Variable-length_quantity, MIDI file format table
+E VlqEncoding 0 00
+E VlqEncoding 127 7F
+E VlqEncoding 128 8100
+E VlqEncoding 8192 C000
+E VlqEncoding 16383 FF7F
+E VlqEncoding 16384 818000
+E VlqEncoding 2097151 FFFF7F
+E VlqEncoding 2097152 81808000
+E VlqEncoding 134217728 C0808000
+E VlqEncoding 268435455 FFFFFF7F
+
+# RFC 9000 appendix A.1
+E QuicEncoding 151288809941952652 C2197C5EFF14E88C
+E QuicEncoding 494878333 9D7F3E7D
+E QuicEncoding 15293 7BBD
+E QuicEncoding 37 25
+D QuicEncoding 4025 37 2
+
+# RFC 8949 appendix A
+E CborEncoding 0 00
+E CborEncoding 1 01
+E CborEncoding 10 0A
+E CborEncoding 23 17
+E CborEncoding 24 1818
+E CborEncoding 25 1819
+E CborEncoding 100 1864
+E CborEncoding 1000 1903E8
+E CborEncoding 1000000 1A000F4240
+E CborEncoding 1000000000000 1B000000E8D4A51000
+E CborEncoding 18446744073709551615 1BFFFFFFFFFFFFFFFF
+# RFC 8949 section 3.1 (500) and section 5.5 (longer than needed, but well-formed)
+E CborEncoding 500 1901F4
+D CborEncoding 190000 0 3
+
+# Dlugosz VLI revision 2 examples, read from the copy at
+# https://galaxysd.github.io/programming/20170928/Variable-Length-Integer-Encoding (the original page is offline)
+E DlugoszEncoding 1 01
+E DlugoszEncoding 5 05
+E DlugoszEncoding 20 14
+E DlugoszEncoding 200 80C8
+E DlugoszEncoding 400 8190
+E DlugoszEncoding 10000 A710
+E DlugoszEncoding 16384 C04000
+E DlugoszEncoding 2000000 DE8480
+
+# bijou bd61f821 specs/bijou32.md, "Test Vectors" and "Error Test Vectors"
+E Bijou32Encoding 0 00
+E Bijou32Encoding 1 01
+E Bijou32Encoding 42 2A
+E Bijou32Encoding 247 F7
+E Bijou32Encoding 251 FB
+E Bijou32Encoding 252 FC00
+E Bijou32Encoding 300 FC30
+E Bijou32Encoding 507 FCFF
+E Bijou32Encoding 508 FD0000
+E Bijou32Encoding 1000 FD01EC
+E Bijou32Encoding 65535 FDFE03
+E Bijou32Encoding 66043 FDFFFF
+E Bijou32Encoding 66044 FE000000
+E Bijou32Encoding 67000 FE0003BC
+E Bijou32Encoding 16843259 FEFFFFFF
+E Bijou32Encoding 16843260 FF00000000
+E Bijou32Encoding 4294967295 FFFEFEFE03
+X Bijou32Encoding -
+X Bijou32Encoding FD00
+X Bijou32Encoding FFFFFFFFFF
+
+# bijou bd61f821 specs/bijou64.md, "Test Vectors" and "Error Test Vectors"
+E Bijou64Encoding 0 00
+E Bijou64Encoding 1 01
+E Bijou64Encoding 42 2A
+E Bijou64Encoding 247 F7
+E Bijou64Encoding 248 F800
+E Bijou64Encoding 300 F834
+E Bijou64Encoding 503 F8FF
+E Bijou64Encoding 504 F90000
+E Bijou64Encoding 1000 F901F0
+E Bijou64Encoding 65535 F9FE07
+E Bijou64Encoding 66039 F9FFFF
+E Bijou64Encoding 66040 FA000000
+E Bijou64Encoding 67000 FA0003C0
+E Bijou64Encoding 16843255 FAFFFFFF
+E Bijou64Encoding 16843256 FB00000000
+E Bijou64Encoding 4311810551 FBFFFFFFFF
+E Bijou64Encoding 72340172838076920 FF0000000000000000
+E Bijou64Encoding 18446744073709551615 FFFEFEFEFEFEFEFE07
+X Bijou64Encoding -
+X Bijou64Encoding F900
+X Bijou64Encoding FFFFFFFFFFFFFFFFFF
+
+# git dec13ab6 src/varint.rs unit tests
+E GitPackEncoding 0 00
+E GitPackEncoding 1 01
+E GitPackEncoding 10 0A
+E GitPackEncoding 127 7F
+E GitPackEncoding 128 8000
+E GitPackEncoding 129 8001
+E GitPackEncoding 255 807F
+X GitPackEncoding 88888888888888888888888888888888
+
+# rust-vu128 ba6dde03 vu128/vu128_test.rs (0BSD, Copyright (c) 2024 John Millikin)
+E Vu128Encoding 703710 DEE655
+E Vu128Encoding 0 00
+E Vu128Encoding 127 7F
+E Vu128Encoding 128 8002
+E Vu128Encoding 16383 BFFF
+E Vu128Encoding 16384 C00002
+E Vu128Encoding 2097151 DFFFFF
+E Vu128Encoding 2097152 E0000002
+E Vu128Encoding 268435455 EFFFFFFF
+E Vu128Encoding 268435456 F300000010
+E Vu128Encoding 4294967295 F3FFFFFFFF
+E Vu128Encoding 8589934591 F4FFFFFFFF01
+E Vu128Encoding 1099511627775 F4FFFFFFFFFF
+E Vu128Encoding 2199023255551 F5FFFFFFFFFF01
+E Vu128Encoding 281474976710655 F5FFFFFFFFFFFF
+E Vu128Encoding 562949953421311 F6FFFFFFFFFFFF01
+E Vu128Encoding 72057594037927935 F6FFFFFFFFFFFFFF
+E Vu128Encoding 144115188075855871 F7FFFFFFFFFFFFFF01
+E Vu128Encoding 18446744073709551615 F7FFFFFFFFFFFFFFFF
+F32 00000000 00
+F32 80000000 8002
+F64 0000000000000000 00
+F64 8000000000000000 8002
+
+# Protocol Buffers encoding guide, "Signed Integers"
+Z 0 0
+Z -1 1
+Z 1 2
+Z -2 3
+Z 2147483647 4294967294
+Z -2147483648 4294967295
+
+# Carried over from the FastData tests
+E Leb128Encoding 624485 E58E26
+E VlqEncoding 64 40
+E VlqEncoding 256 8200
+E GitPackEncoding 256 8100
+D Leb128Encoding FFFFFFFF8F00 4294967295 6
+D Vu128Encoding F424BB9DAD00 2912795428 6
+D Vu128Encoding F424BB9DAD01 7207762724 6
+
+# Derived by hand from the formats. An even first group: 2^50 and 2^57 for vlq, 2^22 and 2^50 for sqlite
+E VlqEncoding 1125899906842624 8280808080808000
+E VlqEncoding 144115188075855872 828080808080808000
+E SqliteEncoding 4194304 82808000
+E SqliteEncoding 1125899906842624 8280808080808000
+# An invalid prefix before a payload that fits in 32 bits
+X Vu128Encoding F8010000000000000000
+
+# Bitcoin Core src/test/serialize_tests.cpp, noncanonical
+X CompactSizeEncoding FD0000
+X CompactSizeEncoding FDFC00
+E CompactSizeEncoding 253 FDFD00
+X CompactSizeEncoding FE00000000
+X CompactSizeEncoding FEFFFF0000
+X CompactSizeEncoding FF0000000000000000
+X CompactSizeEncoding FFFFFFFF0100000000
+
+# https://sqlite.org/src4/doc/trunk/www/varint.wiki, the last value of each length
+E Sqlite4Encoding 240 F0
+E Sqlite4Encoding 2287 F8FF
+E Sqlite4Encoding 67823 F9FFFF
+E Sqlite4Encoding 16777215 FAFFFFFF
+E Sqlite4Encoding 4294967295 FBFFFFFFFF
+E Sqlite4Encoding 1099511627775 FCFFFFFFFFFF
+E Sqlite4Encoding 281474976710655 FDFFFFFFFFFFFF
+E Sqlite4Encoding 72057594037927935 FEFFFFFFFFFFFFFF
+E Sqlite4Encoding 18446744073709551615 FFFFFFFFFFFFFFFFFF
