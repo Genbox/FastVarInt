@@ -1,5 +1,8 @@
 # FastVarInt
 
+[![NuGet](https://img.shields.io/nuget/v/Genbox.FastVarInt.svg?style=flat-square&label=nuget)](https://www.nuget.org/packages/Genbox.FastVarInt/)
+[![License](https://img.shields.io/github/license/Genbox/FastVarInt)](https://github.com/Genbox/FastVarInt/blob/main/LICENSE.txt)
+
 Binary integer encodings and block compression for .NET, with allocation-free span APIs.
 
 ## Encodings
