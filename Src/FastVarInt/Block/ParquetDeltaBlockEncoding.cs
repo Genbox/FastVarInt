@@ -54,7 +54,7 @@ public sealed class ParquetDeltaBlockEncoding : IIntegerBlockEncoding
             ReadOnlySpan<uint> blockValues = values.Slice(start, Math.Min(ValuesPerBlock, values.Length - start));
             start += blockValues.Length;
             Delta.Encode(blockValues, deltas, previous);
-            previous = blockValues[blockValues.Length - 1];
+            previous = blockValues[^1];
 
             int minDelta = int.MaxValue;
             for (int i = 0; i < blockValues.Length; i++)

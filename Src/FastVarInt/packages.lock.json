@@ -14,6 +14,12 @@
         "resolved": "3.0.362",
         "contentHash": "/HeB5mHXr5oL0TjU/96jCDMh7KDNrmxJQbSSeActdpv+4wK6NfB+HPwEXPAr5fG44V/3BYm3VdjTJXYPwvyORQ=="
       },
+      "Meziantou.Polyfill": {
+        "type": "Direct",
+        "requested": "[1.0.177, )",
+        "resolved": "1.0.177",
+        "contentHash": "TAyxkkuL9TQKKnGj3U3eghSXQkHnZ/cRAMbVb3d7LZnhyty3R3vij+vzBpZkBA5yi8/VJgpt2Qs0toEf017SDQ=="
+      },
       "Microsoft.CodeAnalysis.BannedApiAnalyzers": {
         "type": "Direct",
         "requested": "[5.6.0, )",
@@ -110,6 +116,12 @@
         "resolved": "3.0.362",
         "contentHash": "/HeB5mHXr5oL0TjU/96jCDMh7KDNrmxJQbSSeActdpv+4wK6NfB+HPwEXPAr5fG44V/3BYm3VdjTJXYPwvyORQ=="
       },
+      "Meziantou.Polyfill": {
+        "type": "Direct",
+        "requested": "[1.0.177, )",
+        "resolved": "1.0.177",
+        "contentHash": "TAyxkkuL9TQKKnGj3U3eghSXQkHnZ/cRAMbVb3d7LZnhyty3R3vij+vzBpZkBA5yi8/VJgpt2Qs0toEf017SDQ=="
+      },
       "Microsoft.CodeAnalysis.BannedApiAnalyzers": {
         "type": "Direct",
         "requested": "[5.6.0, )",
@@ -171,6 +183,12 @@
         "requested": "[3.0.362, )",
         "resolved": "3.0.362",
         "contentHash": "/HeB5mHXr5oL0TjU/96jCDMh7KDNrmxJQbSSeActdpv+4wK6NfB+HPwEXPAr5fG44V/3BYm3VdjTJXYPwvyORQ=="
+      },
+      "Meziantou.Polyfill": {
+        "type": "Direct",
+        "requested": "[1.0.177, )",
+        "resolved": "1.0.177",
+        "contentHash": "TAyxkkuL9TQKKnGj3U3eghSXQkHnZ/cRAMbVb3d7LZnhyty3R3vij+vzBpZkBA5yi8/VJgpt2Qs0toEf017SDQ=="
       },
       "Microsoft.CodeAnalysis.BannedApiAnalyzers": {
         "type": "Direct",

@@ -2,6 +2,7 @@
 
   <PropertyGroup>
     <TargetFrameworks>netstandard2.0;net8.0;net10.0</TargetFrameworks>
+    <IncludePolyfill>Index;EmbeddedAttribute</IncludePolyfill>
     <Description>Binary integer encodings, signed integer transforms, and block compression with span APIs.</Description>
     <PackageTags>encoding;integer;varint;compression;bitpacking;performance</PackageTags>
     <PackageLicenseExpression>MIT AND Apache-2.0</PackageLicenseExpression>
